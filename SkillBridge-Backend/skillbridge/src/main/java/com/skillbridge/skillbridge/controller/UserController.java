@@ -14,7 +14,12 @@ import java.io.IOException;
 
 @RestController
 @RequestMapping("/api/users")
-@CrossOrigin(origins = "http://localhost:5173")
+@CrossOrigin(origins = {
+    "http://localhost:5173",
+    "https://skill-bridge-phi-six.vercel.app",
+    "https://skill-bridge-git-main-anamika-03cf.vercel.app",
+    "https://skill-bridge-dp1xjwfs7-anamika-03cf.vercel.app"
+})
 public class UserController {
 
     private final UserService userService;
