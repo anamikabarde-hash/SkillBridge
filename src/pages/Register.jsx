@@ -1,8 +1,10 @@
 import { useState } from "react";
 import Navbar from "../components/Navbar";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 function Register() {
+  const navigate = useNavigate();
+
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
@@ -14,6 +16,8 @@ function Register() {
     teachSkills: "",
     learnSkills: ""
   });
+
+  const API_URL = "https://skillbridge-production-0f3c45c1.up.railway.app";
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -58,8 +62,9 @@ function Register() {
     }
 
     try {
+      // Step 1: Register user
       const response = await fetch(
-        "https://skillbridge-production-0f3c45c1.up.railway.app/api/users/register",
+        `${API_URL}/api/users/register`,
         {
           method: "POST",
           headers: {
@@ -90,16 +95,41 @@ function Register() {
         return;
       }
 
-      alert("Registration Successful! Please Login.");
+      // Step 2: Automatically login after registration
+      const loginResponse = await fetch(
+        `${API_URL}/api/users/login`,
+        {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({
+            email: formData.email,
+            password: formData.password
+          })
+        }
+      );
 
-      setFormData({
-        name: "",
-        email: "",
-        password: "",
-        confirmPassword: "",
-        teachSkills: "",
-        learnSkills: ""
-      });
+      const loginData = await loginResponse.json();
+
+      if (!loginResponse.ok) {
+        alert("Registration successful! Please login manually.");
+        navigate("/login");
+        return;
+      }
+
+      // Step 3: Save logged-in user
+      const userData = loginData.user || loginData;
+
+      localStorage.setItem(
+        "loggedInUser",
+        JSON.stringify(userData)
+      );
+
+      // Step 4: Redirect to Dashboard
+      alert("Registration Successful! Welcome to SkillBridge.");
+
+      navigate("/dashboard");
 
     } catch (error) {
       console.error("Registration Error:", error);
