@@ -31,19 +31,20 @@ function ExploreSkills() {
     <>
       <Navbar />
 
-      <div className="explore-container">
-
-        <h1>Explore Skills</h1>
+     <div className="explore-container reveal">
+        <h1 className="reveal">Explore Skills</h1>
         <input
   type="text"
   placeholder="Search skills..."
   value={search}
   onChange={(e) => setSearch(e.target.value)}
-  className="search-input"
+  className="search-input reveal"
 />
 
         <p>Discover skills and learn something new!</p>
-        <div className="category-buttons">
+        <div className="category-buttons reveal">
+        
+        
 
   {["All", "Programming", "Frontend", "Backend", "Database", "Design"].map((category) => (
     <button
@@ -66,7 +67,7 @@ function ExploreSkills() {
            
 
          {filteredSkills.map((skill, index) => (
-            <div className="skill-card" key={index}>
+            <div className="skill-card reveal" key={index}>
               <h3>{skill.name}</h3>
              <Link to={`/skill/${encodeURIComponent(skill.name)}`}>
   View Details

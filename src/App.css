@@ -1033,3 +1033,433 @@ button {
   }
 
 }
+/* =================================
+   SKILLBRIDGE PREMIUM DARK THEME
+================================= */
+
+:root {
+  --bg-main: #050505;
+  --bg-card: #101418;
+  --bg-secondary: #0b0f14;
+  --accent: #00d5c5;
+  --accent-blue: #0ea5e9;
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border: #26323a;
+}
+
+body {
+  background: var(--bg-main);
+  color: var(--text-main);
+}
+
+/* Headings */
+
+h1, h2, h3, h4 {
+  color: var(--text-main);
+}
+
+/* Navbar */
+
+.navbar {
+  background: #050505;
+  border-bottom: 1px solid var(--border);
+}
+
+.logo {
+  color: white;
+}
+
+.logo span {
+  color: var(--accent);
+}
+
+.nav-links li {
+  color: #cbd5e1;
+  transition: 0.3s;
+}
+
+.nav-links li:hover {
+  color: var(--accent);
+}
+
+/* Buttons */
+
+button {
+  transition: 0.3s ease;
+}
+
+.login-btn,
+.signup-btn,
+.profile-btn,
+.register-btn,
+.action-card button,
+.skill-card button {
+  background: var(--accent);
+  color: #020617;
+  font-weight: 700;
+}
+
+button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 18px rgba(0, 213, 197, 0.3);
+}
+
+/* Hero Section */
+
+.hero {
+  background: #050505;
+  min-height: 85vh;
+}
+
+.hero-content h1 {
+  color: white;
+}
+
+.hero-content h1 span {
+  background: linear-gradient(90deg, #00d5c5, #0ea5e9);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-content p {
+  color: var(--text-muted);
+}
+
+.hero-buttons button:first-child {
+  background: var(--accent);
+  color: #020617;
+}
+
+.hero-buttons button:last-child {
+  background: transparent;
+  color: var(--accent);
+  border: 1px solid var(--accent);
+}
+
+/* All Sections */
+
+.skills-section,
+.how-section,
+.explore-container,
+.skill-details-container,
+.dashboard-container,
+.profile-container,
+.login-container,
+.register-container {
+  background: var(--bg-main);
+}
+
+/* Cards */
+
+.skill-card,
+.step-card,
+.stat-card,
+.action-card,
+.recommended-card,
+.profile-card,
+.login-box,
+.register-box,
+.dashboard-welcome {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: white;
+  box-shadow: 0 5px 25px rgba(0,0,0,0.3);
+  transition: 0.3s ease;
+}
+
+.skill-card:hover,
+.step-card:hover,
+.action-card:hover,
+.recommended-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--accent);
+  box-shadow: 0 0 22px rgba(0,213,197,0.12);
+}
+
+/* Section Headings */
+
+.section-heading h2,
+.dashboard-section > h2 {
+  color: white;
+}
+
+.section-heading p,
+.dashboard-section > p {
+  color: var(--text-muted);
+}
+
+/* Dashboard */
+
+.dashboard-welcome h1,
+.dashboard-section h2 {
+  color: white;
+}
+
+.dashboard-welcome p,
+.stat-card p,
+.action-card p,
+.recommended-card p {
+  color: var(--text-muted);
+}
+
+.stat-card h2,
+.step-number,
+.skill-card h3,
+.action-card h3,
+.recommended-card h3 {
+  color: var(--accent);
+}
+
+/* Login and Register */
+
+.login-box h1,
+.register-box h1,
+.profile-card h1,
+.explore-container h1,
+.skill-details-container h1 {
+  color: var(--accent);
+}
+
+.login-box > p,
+.register-box > p {
+  color: var(--text-muted);
+}
+
+.form-group label {
+  color: #e2e8f0;
+}
+
+.form-group input,
+.search-input,
+.search-box input {
+  background: #080d12;
+  color: white;
+  border: 1px solid var(--border);
+}
+
+.form-group input:focus,
+.search-input:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 10px rgba(0,213,197,0.15);
+}
+
+/* Profile */
+
+.profile-details,
+.crop-editor {
+  background: var(--bg-secondary);
+  border: 1px solid var(--border);
+}
+
+.profile-details h3,
+.profile-details h4 {
+  color: var(--accent);
+}
+
+.profile-details p {
+  color: #cbd5e1;
+}
+
+.profile-photo {
+  border-color: var(--accent);
+}
+
+/* Skills */
+
+.skill-list p,
+.skill-tag {
+  background: #102b30;
+  color: var(--accent);
+  border: 1px solid #17636a;
+}
+
+.category-buttons button {
+  background: var(--bg-card);
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+.category-buttons button.active-category {
+  background: var(--accent);
+  color: #020617;
+}
+
+/* Explore and Skill Details */
+
+.explore-container p,
+.skill-details-container p {
+  color: var(--text-muted);
+}
+
+.skill-details-container h2 {
+  color: white;
+}
+
+/* Links */
+
+.login-text a,
+.register-text a,
+.login-options a {
+  color: var(--accent);
+}
+
+/* Smooth Transitions */
+
+a {
+  transition: 0.3s ease;
+}
+
+a:hover {
+  color: var(--accent);
+}
+
+/* Mobile */
+
+@media (max-width: 480px) {
+  .navbar {
+    background: #050505;
+  }
+}
+/* Navbar Login & Get Started Buttons */
+
+.nav-buttons {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.nav-buttons .login-btn,
+.nav-buttons .signup-btn {
+  width: auto;
+  min-width: 105px;
+  padding: 12px 25px;
+  border-radius: 30px;
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  text-align: center;
+  border: 1px solid #00d5c5;
+  transition: all 0.3s ease;
+}
+
+/* Login Button */
+
+.nav-buttons .login-btn {
+  background: transparent;
+  color: #00d5c5;
+}
+
+/* Get Started Button */
+
+.nav-buttons .signup-btn {
+  background: #00d5c5;
+  color: #020617;
+}
+
+/* Hover Effects */
+
+.nav-buttons .login-btn:hover {
+  background: #00d5c5;
+  color: #020617;
+  box-shadow: 0 0 18px rgba(0, 213, 197, 0.4);
+}
+
+.nav-buttons .signup-btn:hover {
+  background: #00b8ad;
+  box-shadow: 0 0 22px rgba(0, 213, 197, 0.5);
+  transform: translateY(-3px);
+}
+/* Profile Edit Form */
+
+.profile-edit-details {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+  padding: 25px;
+  margin-top: 20px;
+  background: #0b0f14;
+  border: 1px solid #26323a;
+  border-radius: 16px;
+}
+
+.profile-edit-details label {
+  display: block;
+  color: #f8fafc;
+  font-size: 15px;
+  font-weight: 600;
+  margin-top: 8px;
+}
+
+.profile-edit-details input,
+.profile-edit-details textarea {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px;
+  background: #151b23;
+  color: white;
+  border: 1px solid #334155;
+  border-radius: 9px;
+  font-size: 15px;
+  outline: none;
+}
+
+.profile-edit-details textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.profile-edit-details input:focus,
+.profile-edit-details textarea:focus {
+  border-color: #00d5c5;
+  box-shadow: 0 0 8px rgba(0, 213, 197, 0.2);
+}
+
+.profile-edit-details input::placeholder,
+.profile-edit-details textarea::placeholder {
+  color: #94a3b8;
+}
+/* Scroll Reveal Animation */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Reduced Motion Accessibility */
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+/* Global Scroll Reveal Animation */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(50px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

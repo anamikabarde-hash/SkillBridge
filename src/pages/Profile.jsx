@@ -81,7 +81,7 @@ const [learningSkills] = useState(() => {
 });
   const [profilePhoto, setProfilePhoto] = useState(
   loggedInUser.profilePhoto
-    ? `http://localhost:8080${loggedInUser.profilePhoto}`
+    ? `https://skillbridge-production-0f3c45c1.up.railway.app${loggedInUser.profilePhoto}`
     : ""
 );
 const [crop, setCrop] = useState({ x: 0, y: 0 });
@@ -103,7 +103,7 @@ const [showEditor, setShowEditor] = useState(false);
 const handleSaveBio = async () => {
   try {
     const response = await fetch(
-      `http://localhost:8080/api/users/${loggedInUser.id}/bio`,
+      `https://skillbridge-production-0f3c45c1.up.railway.app/api/users/${loggedInUser.id}/bio`,
       {
         method: "PUT",
         headers: {
@@ -139,7 +139,7 @@ useEffect(() => {
   const fetchUserData = async () => {
     try {
       const response = await fetch(
-        `http://localhost:8080/api/users/${loggedInUser.id}`
+        `https://skillbridge-production-0f3c45c1.up.railway.app/api/users/${loggedInUser.id}`
       );
 
       const data = await response.json();
@@ -161,7 +161,7 @@ useEffect(() => {
 
         setProfilePhoto(
           data.profilePhoto
-            ? `http://localhost:8080${data.profilePhoto}`
+            ? `https://skillbridge-production-0f3c45c1.up.railway.app${data.profilePhoto}`
             : ""
         );
       }
@@ -177,7 +177,7 @@ useEffect(() => {
 const handleSaveProfile = async () => {
   try {
     const response = await fetch(
-      `http://localhost:8080/api/users/${loggedInUser.id}/profile`,
+      `https://skillbridge-production-0f3c45c1.up.railway.app/api/users/${loggedInUser.id}/profile`,
       {
         method: "PUT",
         headers: {
@@ -244,7 +244,7 @@ const handleSaveProfile = async () => {
     formData.append("file", blob, "profile-photo.jpg");
 
     const response = await fetch(
-      `http://localhost:8080/api/users/${loggedInUser.id}/profile-photo`,
+      `https://skillbridge-production-0f3c45c1.up.railway.app/api/users/${loggedInUser.id}/profile-photo`,
       {
         method: "PUT",
         body: formData,
@@ -269,7 +269,7 @@ const handleSaveProfile = async () => {
     );
 
     setProfilePhoto(
-      `http://localhost:8080${data.profilePhoto}`
+      `https://skillbridge-production-0f3c45c1.up.railway.app${data.profilePhoto}`
     );
 
     setShowEditor(false);
@@ -332,7 +332,7 @@ const handleSaveProfile = async () => {
 
   try {
     const response = await fetch(
-      `http://localhost:8080/api/users/${loggedInUser.id}/profile-photo`,
+      `https://skillbridge-production-0f3c45c1.up.railway.app/api/users/${loggedInUser.id}/profile-photo`,
       {
         method: "PUT",
         body: formData,
@@ -357,7 +357,7 @@ const handleSaveProfile = async () => {
     );
 
     setProfilePhoto(
-      `http://localhost:8080${data.profilePhoto}`
+      `https://skillbridge-production-0f3c45c1.up.railway.app${data.profilePhoto}`
     );
 
     alert("Profile photo uploaded successfully!");
@@ -425,7 +425,7 @@ const handleSaveProfile = async () => {
   </div>
 )}
 
-<div className="profile-details">
+<div className="profile-details profile-edit-details">
           <label>About Me</label>
 
 {isEditing ? (

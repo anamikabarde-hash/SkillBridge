@@ -59,7 +59,7 @@ function Register() {
 
     try {
       const response = await fetch(
-        "http://localhost:8080/api/users/register",
+        "https://skillbridge-production-0f3c45c1.up.railway.app/api/users/register",
         {
           method: "POST",
           headers: {

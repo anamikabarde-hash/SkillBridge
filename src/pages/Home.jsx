@@ -1,8 +1,11 @@
 import Navbar from "../components/Navbar";
 import SkillCard from "../components/SkillCard";
-import { useState } from "react";
+
+import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
 
 function Home() {
+  const navigate = useNavigate();
     const skills = [
   {
     id: 1,
@@ -42,6 +45,32 @@ function Home() {
   }
 ];
 const [searchTerm, setSearchTerm] = useState("");
+useEffect(() => {
+  const elements = document.querySelectorAll(
+    ".hero-content, .section-heading, .skill-card, .step-card"
+  );
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    {
+      threshold: 0.15,
+    }
+  );
+
+  elements.forEach((element) => {
+    element.classList.add("reveal");
+    observer.observe(element);
+  });
+
+  return () => observer.disconnect();
+}, []);
 
 const filteredSkills = skills.filter((skill) =>
   skill.title.toLowerCase().includes(searchTerm.toLowerCase())
@@ -67,9 +96,14 @@ const filteredSkills = skills.filter((skill) =>
           </p>
 
           <div className="hero-buttons">
-            <button>Start Learning</button>
-            <button>Explore Skills</button>
-          </div>
+  <button onClick={() => navigate("/explore-skills")}>
+    Start Learning
+  </button>
+
+  <button onClick={() => navigate("/explore-skills")}>
+    Explore Skills
+  </button>
+</div>
 
         </div>
 
