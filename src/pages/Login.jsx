@@ -2,6 +2,8 @@ import { useState } from "react";
 import Navbar from "../components/Navbar";
 import { Link, useNavigate } from "react-router-dom";
 
+const API_URL = "https://skillbridge-production-0f3c45c1.up.railway.app";
+
 function Login() {
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({
@@ -11,7 +13,6 @@ function Login() {
 
   const navigate = useNavigate();
 
-  // Input fields ka data update karna
   const handleChange = (e) => {
     const { name, value } = e.target;
 
@@ -21,7 +22,6 @@ function Login() {
     });
   };
 
-  // Backend se login verify karna
   const handleSubmit = async (e) => {
     e.preventDefault();
 
@@ -32,7 +32,7 @@ function Login() {
 
     try {
       const response = await fetch(
-        "/api/users/login",
+        `${API_URL}/api/users/login`,
         {
           method: "POST",
           headers: {
@@ -52,7 +52,6 @@ function Login() {
         return;
       }
 
-      // Logged-in user ki details save karna
       localStorage.setItem(
         "loggedInUser",
         JSON.stringify(data)
@@ -74,13 +73,11 @@ function Login() {
 
       <div className="login-container">
         <div className="login-box">
-
           <h1>Welcome Back!</h1>
 
           <p>Login to continue your SkillBridge journey.</p>
 
           <form onSubmit={handleSubmit}>
-
             <div className="form-group">
               <label>Email Address</label>
 
@@ -98,7 +95,6 @@ function Login() {
               <label>Password</label>
 
               <div className="password-field">
-
                 <input
                   type={showPassword ? "text" : "password"}
                   name="password"
@@ -114,32 +110,27 @@ function Login() {
                 >
                   {showPassword ? "🙈" : "👁"}
                 </span>
-
               </div>
             </div>
 
             <div className="login-options">
-
               <label>
                 <input type="checkbox" />
                 Remember Me
               </label>
 
               <a href="#">Forgot Password?</a>
-
             </div>
 
             <button type="submit" className="login-btn">
               Login
             </button>
-
           </form>
 
           <p className="register-text">
             Don't have an account?{" "}
             <Link to="/register">Create Account</Link>
           </p>
-
         </div>
       </div>
     </>
